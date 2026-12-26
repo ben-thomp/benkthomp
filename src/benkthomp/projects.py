@@ -70,12 +70,6 @@ PROJECTS = [
         "section": "site",
         "language": "Python",
     },
-    {
-        "name": "Roadmap",
-        "description": "What is being worked on and what is coming next in each project.",
-        "endpoint": "roadmap",
-        "section": "site",
-    },
 ]
 
 # Home page groups, in display order: (section key, heading).

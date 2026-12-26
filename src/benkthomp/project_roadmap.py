@@ -10,11 +10,9 @@ The site reads public repos only, through the cached GitHub module.
 """
 
 import re
-from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from benkthomp import github
-from benkthomp.projects import PROJECTS
 
 _ITEM = re.compile(r"^\s*[-*]\s*(\[(?P<box>[ xX])\])?\s*(?P<text>.*)$")
 _ROADMAP_HEADING = re.compile(r"^##\s+roadmap\s*$", re.IGNORECASE | re.MULTILINE)
@@ -154,11 +152,3 @@ def get_roadmap(repo: str) -> dict[str, Any] | None:
         return parse_readme(readme)
     legacy = github.get_text(repo, "ROADMAP.md")
     return None if legacy is None else parse_legacy_roadmap(legacy)
-
-
-def get_all() -> list[dict[str, Any]]:
-    """Returns {"project", "roadmap"} for every project with a GitHub repo."""
-    projects = [p for p in PROJECTS if "repo" in p]
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        roadmaps = list(pool.map(lambda p: get_roadmap(p["repo"]), projects))
-    return [{"project": p, "roadmap": r} for p, r in zip(projects, roadmaps)]

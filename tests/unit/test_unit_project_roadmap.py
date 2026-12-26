@@ -179,8 +179,3 @@ class TestGetRoadmap:
         files = {"README.md": "# demo\n\nJust a readme.\n"}
         monkeypatch.setattr(gh, "_fetch_text", lambda repo, path: files.get(path))
         assert pr.get_roadmap("demo") is None
-
-    def test_only_projects_with_a_repo_are_listed(self):
-        names = [e["project"]["name"] for e in pr.get_all()]
-        assert "python-notes" in names
-        assert "Gregory" not in names

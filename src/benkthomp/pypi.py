@@ -42,4 +42,4 @@ def get_packages(names: list[str]) -> dict[str, dict[str, Any] | None]:
     if not names:
         return {}
     with ThreadPoolExecutor(max_workers=8) as pool:
-        return dict(zip(names, pool.map(get_package, names)))
+        return dict(zip(names, pool.map(get_package, names), strict=True))

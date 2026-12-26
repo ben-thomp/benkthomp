@@ -7,11 +7,11 @@ class TestEndToEndNavigation:
         assert response.status_code == 200
         assert b"benkthomp" in response.data
 
-        response = client.get("/certifications")
+        response = client.get("/projects/python-notes")
         assert response.status_code == 200
 
     def test_all_pages_share_base_layout(self, client):
-        pages = ["/", "/certifications"]
+        pages = ["/", "/gregory", "/roxy", "/projects/python-notes"]
 
         for page in pages:
             response = client.get(page)

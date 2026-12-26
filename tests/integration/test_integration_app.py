@@ -2,6 +2,8 @@
 
 import re
 
+import pytest
+
 
 class TestHomeRoute:
     def test_home_route_exists(self, client):
@@ -22,6 +24,17 @@ class TestProjectsRedirect:
         response = client.get("/projects")
         assert response.status_code == 301
         assert response.headers["Location"].endswith("/")
+
+
+class TestRemovedPages:
+    @pytest.mark.parametrize("path", ["/roadmap", "/certifications"])
+    def test_removed_pages_are_404_and_not_linked(self, client, path):
+        assert client.get(path).status_code == 404
+        assert f'href="{path}"' not in client.get("/").get_data(as_text=True)
+
+    @pytest.mark.parametrize("path", ["/api/roadmap/auth", "/api/roadmap/toggle"])
+    def test_removed_admin_api_is_404(self, client, path):
+        assert client.post(path, json={}).status_code == 404
 
 
 class TestHomeProjects:
@@ -56,7 +69,7 @@ class TestHomeSections:
             data.index("Enclosures") < data.index("Packages") < data.index("Site</h2>")
         )
         assert data.index("Gregory") < data.index("python-clipboard")
-        assert data.index("python-sdlc") < data.rindex("Roadmap</a>")
+        assert data.index("python-sdlc") < data.index('href="/projects/benkthomp"')
 
     def test_enclosures_show_latest_reading_or_a_placeholder(self, client):
         assert "No readings yet" in client.get("/").get_data(as_text=True)

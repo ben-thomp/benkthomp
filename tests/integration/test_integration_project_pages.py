@@ -5,7 +5,7 @@ import benkthomp.github as gh
 README = "# Notes\n\nA notes app. See [docs](docs/a.md).\n"
 README_WITH_ROADMAP = (
     "# Notes\n\nA notes app. See [docs](docs/a.md).\n\n"
-    "## Roadmap\n\n- [ ] Ship it\n\n### Backlog\n\n- Later idea\n\n## Decisions\n\n- **Plain**: simple\n"
+    "## Roadmap\n\n- [ ] Ship it\n- **Bold** `code` <b>raw</b>\n\n### Backlog\n\n- Later idea\n\n## Decisions\n\n- **Plain**: simple\n"
 )
 LEGACY_ROADMAP = "# notes\n\n## Status\n\nOngoing.\n\n## Next Up\n\n- [ ] Ship it\n"
 TREE = [
@@ -57,3 +57,10 @@ class TestReadmeRoadmap:
         assert data.count("Ship it") == 1
         assert "Plain" not in data and "Later idea" not in data
         assert "A notes app." in data
+
+    def test_roadmap_items_render_markdown_and_escape_html(self, client, monkeypatch):
+        files = {"README.md": README_WITH_ROADMAP}
+        monkeypatch.setattr(gh, "_fetch_text", lambda repo, path: files.get(path))
+        data = client.get("/projects/python-notes").get_data(as_text=True)
+        assert "<strong>Bold</strong> <code>code</code>" in data
+        assert "<b>raw</b>" not in data and "&lt;b&gt;raw" in data

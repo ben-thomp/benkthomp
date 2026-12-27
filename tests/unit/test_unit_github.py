@@ -1,4 +1,4 @@
-"""Unit tests for the cached GitHub reader, tree builder and README renderer."""
+"""Unit tests for the cached GitHub reader and tree builder."""
 
 import benkthomp.github as gh
 
@@ -58,28 +58,3 @@ class TestBuildTree:
         monkeypatch.setattr(gh, "MAX_TREE_ENTRIES", 2)
         tree = gh.build_tree(self.ENTRIES)
         assert tree[-1].get("truncated") is True
-
-
-class TestRenderMarkdown:
-    def test_renders_basic_markdown(self):
-        assert "<h1>Title</h1>" in gh.render_markdown("# Title", "demo")
-
-    def test_escapes_raw_html_and_blocks_javascript_links(self):
-        html = gh.render_markdown(
-            "<script>alert(1)</script>\n\n[x](javascript:alert(1))", "demo"
-        )
-        assert "<script>" not in html
-        assert 'href="javascript' not in html
-
-    def test_relative_links_and_images_point_at_github(self):
-        html = gh.render_markdown("[doc](docs/a.md) ![img](./pic.png)", "demo")
-        assert 'href="https://github.com/ben-thomp/demo/blob/HEAD/docs/a.md"' in html
-        assert (
-            'src="https://raw.githubusercontent.com/ben-thomp/demo/HEAD/pic.png"'
-            in html
-        )
-
-    def test_absolute_and_anchor_links_are_untouched(self):
-        html = gh.render_markdown("[a](https://x.dev) [b](#top)", "demo")
-        assert 'href="https://x.dev"' in html
-        assert 'href="#top"' in html

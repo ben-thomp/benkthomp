@@ -30,7 +30,7 @@
 
   <h2 class="project-heading">Roadmap</h2>
   {% if roadmap %}
-    {{ roadmap_items(roadmap) }}
+    {{ roadmap_items(roadmap, render_item) }}
   {% else %}
     <p class="pr-status">No roadmap published yet.</p>
   {% endif %}

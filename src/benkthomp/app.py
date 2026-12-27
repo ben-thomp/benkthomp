@@ -146,7 +146,7 @@ def register_routes(app: Flask) -> None:
 
     @app.route("/projects/<repo>")
     def project(repo):
-        from benkthomp import github, project_roadmap
+        from benkthomp import github, markdown, project_roadmap
         from benkthomp.projects import find_repo_project
 
         listed = find_repo_project(repo)
@@ -160,9 +160,10 @@ def register_routes(app: Flask) -> None:
             project=listed,
             github_url=github.repo_url(repo),
             roadmap=project_roadmap.get_roadmap(repo),
+            render_item=lambda text: markdown.render_inline(text, repo),
             tree=github.get_tree(repo),
             tree_url=lambda path: github.repo_url(repo, path),
-            readme_html=github.render_markdown(readme, repo) if readme else None,
+            readme_html=markdown.render(readme, repo) if readme else None,
         )
 
 

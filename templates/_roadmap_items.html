@@ -1,9 +1,9 @@
-{# Current work for one parsed roadmap. #}
-{% macro roadmap_items(roadmap) %}
+{# Current work for one parsed roadmap. render_item turns an item's Markdown into safe HTML. #}
+{% macro roadmap_items(roadmap, render_item) %}
   {% if roadmap.current %}
   <ul class="pr-points">
     {% for item in roadmap.current %}
-    <li class="{{ 'pr-done' if item.done }}">{% if item.done is not none %}{{ '&#9745;'|safe if item.done else '&#9744;'|safe }} {% endif %}{{ item.text }}</li>
+    <li class="{{ 'pr-done' if item.done }}">{% if item.done is not none %}{{ '&#9745;'|safe if item.done else '&#9744;'|safe }} {% endif %}{{ render_item(item.text) | safe }}</li>
     {% endfor %}
   </ul>
   {% else %}

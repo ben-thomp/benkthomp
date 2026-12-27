@@ -10,7 +10,6 @@ files and trees are read from disk instead.
 
 import json
 import os
-import re
 import subprocess
 import time
 import urllib.error
@@ -18,8 +17,6 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
-
-from markdown_it import MarkdownIt
 
 from benkthomp.projects import GITHUB_USER
 
@@ -169,35 +166,6 @@ def build_tree(entries: list[dict[str, str]]) -> list[dict[str, Any]]:
             }
         )
     return result
-
-
-_ABSOLUTE = re.compile(r"^([a-z][a-z0-9+.-]*:|//|#)", re.IGNORECASE)
-
-
-def render_markdown(text: str, repo: str) -> str:
-    """Renders README markdown to safe HTML (raw HTML is escaped).
-
-    Relative links and images are pointed at the repo on GitHub.
-    """
-    md = MarkdownIt("commonmark", {"html": False}).enable("table")
-    tokens = md.parse(text)
-
-    def fix(token: Any) -> None:
-        for child in token.children or []:
-            fix(child)
-        attr = {"link_open": "href", "image": "src"}.get(token.type)
-        value = token.attrGet(attr) if attr else None
-        if isinstance(value, str) and value and not _ABSOLUTE.match(value):
-            relative = value[2:] if value.startswith("./") else value.lstrip("/")
-            if attr == "src":
-                base = f"https://raw.githubusercontent.com/{GITHUB_USER}/{repo}/HEAD/"
-                token.attrSet("src", base + quote(relative))
-            else:
-                token.attrSet("href", repo_url(repo, relative))
-
-    for token in tokens:
-        fix(token)
-    return md.renderer.render(tokens, md.options, {})
 
 
 def clear_cache() -> None:

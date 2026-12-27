@@ -22,8 +22,7 @@ class TestHomeRoute:
 class TestHomeIntro:
     def test_intro_comes_before_the_project_list(self, client):
         data = client.get("/").get_data(as_text=True)
-        assert data.count("<h1>") == 1
-        assert data.index("<h1>") < data.index("Enclosures</h2>")
+        assert data.index("I build small Python tools") < data.index("Enclosures</h2>")
 
 
 class TestProjectsRedirect:

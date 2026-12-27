@@ -124,6 +124,17 @@ a:hover {
   padding-bottom: 2rem;
 }
 
+.home-intro h1 {
+  font-size: 2rem;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.home-intro p {
+  color: #aaaaaa;
+  line-height: 1.7;
+}
+
 .home-section .section-label {
   margin-top: 2.25rem;
   margin-bottom: 0.5rem;

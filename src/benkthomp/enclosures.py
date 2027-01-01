@@ -30,14 +30,17 @@ SUBJECTS: dict[str, dict[str, Any]] = {
         # Plan drawings live in templates/plans/<subject>/<file>.html.
         "plans": {
             "label": "6x2x2 Enclosure",
-            "summary": "Planned 6 ft x 2 ft x 24 in tall enclosure: layout, then heat "
-            "and light, from above and from the front.",
+            "summary": "Planned 6 ft x 2 ft x 24 in tall enclosure, with lights on from "
+            "6 AM to 6 PM. Roxy's and Gregory's enclosures share one tree: the cool "
+            "sides meet under tree cover, and the hot sides are under the sun.",
             "figures": [
                 {"file": "color-key", "title": ""},
                 {"file": "decor-top", "title": "Layout, top-down"},
                 {"file": "heat-light-top", "title": "Heat and light, top-down"},
                 {"file": "decor-front", "title": "Layout, front view"},
                 {"file": "heat-light-front", "title": "Heat and light, front view"},
+                {"file": "door-chamber", "title": "Door and bathroom chamber"},
+                {"file": "shared-theme", "title": "Shared theme with Gregory"},
             ],
         },
     },

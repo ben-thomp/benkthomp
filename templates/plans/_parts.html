@@ -1,10 +1,10 @@
 {# Shared pieces of the enclosure plan drawings (6 columns A-F, 90 units each). #}
 
-{# Cool / Transition / Hot band plus the column letters. #}
+{# Hot / Transition / Cool band plus the column letters. #}
 {% macro cols(band_y, letter_y) %}
-<g class="c-blue"><rect x="70" y="{{ band_y }}" width="180" height="22" rx="4"/><text class="th m" x="160" y="{{ band_y + 11 }}">Cool side</text></g>
+<g class="c-red"><rect x="70" y="{{ band_y }}" width="180" height="22" rx="4"/><text class="th m" x="160" y="{{ band_y + 11 }}">Hot side</text></g>
 <g class="c-gray"><rect x="250" y="{{ band_y }}" width="180" height="22" rx="4"/><text class="th m" x="340" y="{{ band_y + 11 }}">Transition</text></g>
-<g class="c-red"><rect x="430" y="{{ band_y }}" width="180" height="22" rx="4"/><text class="th m" x="520" y="{{ band_y + 11 }}">Hot side</text></g>
+<g class="c-blue"><rect x="430" y="{{ band_y }}" width="180" height="22" rx="4"/><text class="th m" x="520" y="{{ band_y + 11 }}">Cool side</text></g>
 {% for letter in "ABCDEF" %}
 <text class="th m" x="{{ 115 + 90 * loop.index0 }}" y="{{ letter_y }}">{{ letter }}</text>
 {% endfor %}
@@ -30,7 +30,7 @@
 {% endfor %}
 {% endmacro %}
 
-{# Sand layer shared by both front views. #}
+{# Sand layer shared by both front views, about 4 in deep. #}
 {% macro sand() %}
-<rect class="c-amber" x="71" y="212" width="538" height="38"/>
+<rect class="c-amber" x="71" y="220" width="538" height="30"/>
 {% endmacro %}

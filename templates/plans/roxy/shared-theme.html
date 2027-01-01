@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" role="img"><title>Roxy and Gregory: shared tree theme, front view</title><desc>Roxy's enclosure on the left and Gregory's on the right share one tree between them. Their cool sides meet in the middle under the tree cover. Their hot sides are at the outer ends under the sun.</desc>
+{% for name, x, bands in (
+  ("Roxy", 40, (("c-red", "Hot side"), ("c-gray", "Transition"), ("c-blue", "Cool side"))),
+  ("Gregory", 343, (("c-blue", "Cool side"), ("c-gray", "Transition"), ("c-red", "Hot side"))),
+) %}
+<rect class="box" x="{{ x }}" y="120" width="297" height="110"/>
+{% for cls, label in bands %}
+<g class="{{ cls }}"><rect x="{{ x + 99 * loop.index0 }}" y="208" width="99" height="22"/><text class="ts m" x="{{ x + 49.5 + 99 * loop.index0 }}" y="219">{{ label }}</text></g>
+{% endfor %}
+<text class="th m" x="{{ x + 148.5 }}" y="248">{{ name }}</text>
+{% endfor %}
+
+<path class="c-amber med" d="M326 208Q334 160 330 100H350Q346 160 354 208Z"/>
+<path class="c-green med" d="M242 128Q226 100 254 84Q258 52 298 56Q316 30 348 44Q384 30 400 58Q436 56 428 88Q452 106 434 128Q412 142 388 130Q364 144 340 132Q314 144 290 130Q264 142 242 128Z"/>
+<text class="th m" x="340" y="92">Under tree cover</text>
+
+{% for x in (90, 590) %}
+<circle class="c-amber med" cx="{{ x }}" cy="60" r="16"/>
+<path class="sunray" d="M{{ x }} 36V28M{{ x }} 84V92M{{ x - 24 }} 60H{{ x - 32 }}M{{ x + 24 }} 60H{{ x + 32 }}M{{ x - 17 }} 43L{{ x - 23 }} 37M{{ x + 17 }} 43L{{ x + 23 }} 37M{{ x - 17 }} 77L{{ x - 23 }} 83M{{ x + 17 }} 77L{{ x + 23 }} 83"/>
+<text class="th m" x="{{ x }}" y="106">Under the sun</text>
+{% endfor %}
+
+<text class="ts m" x="340" y="274">One tree shared by both enclosures. Not to scale.</text>
+</svg>

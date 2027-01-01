@@ -463,6 +463,8 @@ a:hover {
 .plan .box { fill: #30302E; stroke: #5F5E5A; stroke-width: 0.5; }
 .plan .leader { stroke: #5F5E5A; stroke-width: 0.5; stroke-dasharray: 3 3; }
 .plan .arr { stroke: #B4B2A9; stroke-width: 1.5; fill: none; }
+.plan .branch { stroke: #97C459; stroke-width: 4; stroke-linecap: round; fill: none; }
+.plan .sunray { stroke: #EF9F27; stroke-width: 2; stroke-linecap: round; fill: none; }
 .plan .stem { stroke: #F09595; stroke-width: 1.5; }
 
 .plan .c-blue, .plan .c-blue rect, .plan .c-blue circle { fill: #0C447C; stroke: #85B7EB; }

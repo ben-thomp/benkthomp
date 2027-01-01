@@ -32,6 +32,14 @@ class TestRoxyPlans:
         assert root.find(f"{ns}title") is not None
         assert root.find(f"{ns}desc") is not None
 
+    def test_basking_end_is_opposite_the_acrylic_door(self, client):
+        html = client.get("/roxy").get_data(as_text=True)
+        layout = re.findall(r"<svg.*?</svg>", html, flags=re.DOTALL)[1]
+        assert layout.index(">Hot side<") < layout.index(">Cool side<")
+        assert 'x="115" y="118">Basking<' in layout
+        assert "Cast acrylic door (E-F)" in layout
+        assert "ammock" not in html and "Hinged" not in html
+
     def test_figures_have_no_scripts_or_external_references(self, client):
         html = client.get("/roxy").get_data(as_text=True)
         for svg in re.findall(r"<svg.*?</svg>", html, flags=re.DOTALL):
